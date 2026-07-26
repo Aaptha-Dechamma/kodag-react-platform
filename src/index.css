@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-green: #1c3f24;
+  --color-forest-hover: #122a18;
+  --color-accent-gold: #c59e3d;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-header: 'Outfit', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* Custom Styles */
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(28, 63, 36, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px 0 rgba(28, 63, 36, 0.04);
+  }
+
+  .dark .glass-panel {
+    background: rgba(10, 14, 11, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(28, 63, 36, 0.08);
+    box-shadow: 0 4px 20px 0 rgba(28, 63, 36, 0.03);
+  }
+
+  .dark .glass-card {
+    background: rgba(18, 24, 20, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px rgba(62, 209, 117, 0.4);
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 63, 36, 0.1);
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 63, 36, 0.3);
+}
+
+/* Pinterest style masonry */
+.pinterest-grid {
+  columns: 2;
+  column-gap: 20px;
+}
+@media (max-width: 768px) {
+  .pinterest-grid {
+    columns: 1;
+  }
+}
+
+.pinterest-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
